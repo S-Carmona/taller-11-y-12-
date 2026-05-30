@@ -1,0 +1,27 @@
+// Clase abstracta de ejemplo
+abstract class Instrumento {
+    public abstract void tocar();
+}
+
+// Clase que pretende forzar sobrescritura de forma errónea
+abstract class Dispositivo {
+    // 2. Intento de definir un método concreto que sea necesario sobrescribir
+    // Si un método tiene cuerpo ({ }), las clases hijas NO están obligadas a sobrescribirlo.
+    // Para obligarlas, el método DEBE ser obligatoriamente 'abstract' y no llevar cuerpo.
+    public void encender() {
+        System.out.println("El dispositivo se enciende de forma general.");
+    }
+}
+
+// Clase de prueba requerida
+public class MainErroresAbstractos {
+    public static void main(String[] args) {
+        // 1. Intento de instanciar una clase abstracta directamente (INCORRECTO)
+        // Instrumento ins = new Instrumento(); 
+        // <- ERROR DE COMPILACIÓN QUE SALE: 'Instrumento is abstract; cannot be instantiated'
+
+        System.out.println("Análisis de errores del Ejercicio 3:");
+        System.out.println("1. No puedes usar 'new' con una clase abstracta directamente. Da un error de compilación inmediato.");
+        System.out.println("2. Los métodos concretos (con cuerpo) en clases abstractas se heredan automáticamente, por lo que las clases hijas no se ven forzadas a implementar su propia versión a menos que el método original sea marcado como 'abstract'.");
+    }
+}
