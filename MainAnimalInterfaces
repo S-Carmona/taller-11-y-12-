@@ -1,0 +1,42 @@
+// Interfaz 1
+interface Volador {
+    void volar();
+}
+
+// Interfaz 2
+interface Nadador {
+    void nadar();
+}
+
+// Clase Animal que implementa múltiples comportamientos de movimiento
+class Animal implements Volador, Nadador {
+    private String especie;
+
+    public Animal(String especie) {
+        this.especie = especie;
+    }
+
+    // Implementación del contrato Volador
+    @Override
+    public void volar() {
+        System.out.println("El " + especie + " está volando por el aire.");
+    }
+
+    // Implementación del contrato Nadador
+    @Override
+    public void nadar() {
+        System.out.println("El " + especie + " está nadando bajo el agua.");
+    }
+}
+
+// Clase de prueba
+public class MainAnimalInterfaces {
+    public static void main(String[] args) {
+        // Crear un animal que vuela y nada (por ejemplo, un Pato)
+        Animal pato = new Animal("Pato");
+
+        // Usar los métodos heredados de las interfaces
+        pato.volar();
+        pato.nadar();
+    }
+}
